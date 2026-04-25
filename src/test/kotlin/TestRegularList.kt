@@ -1,4 +1,3 @@
-
 import arrow.integrations.jackson.module.addArrowModule
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -21,7 +20,12 @@ class TestRegularList {
         val json = objectMapper.writeValueAsString(foo)
         val back = objectMapper.readValue(json, FooList::class.java)
 
+        assertThat(back).isInstanceOf(FooList::class.java)
+        assertThat(back.foo).isInstanceOf(List::class.java)
+        assertThat(back.foo.first()).isInstanceOf(BarList::class.java)
+        assertThat(back.foo.first().bar).isInstanceOf(List::class.java)
         assertThat(back.foo.first().bar.first()).isInstanceOf(BazList::class.java)
+        assertThat(back.foo.first().bar.first().baz).isEqualTo("baz")
     }
 
 }

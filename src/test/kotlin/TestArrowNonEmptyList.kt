@@ -23,7 +23,12 @@ class TestArrowNonEmptyList {
         val json = objectMapper.writeValueAsString(foo)
         val back = objectMapper.readValue(json, Foo::class.java)
 
+        assertThat(back).isInstanceOf(Foo::class.java)
+        assertThat(back.foo).isInstanceOf(NonEmptyList::class.java)
+        assertThat(back.foo.first()).isInstanceOf(Bar::class.java)
+        assertThat(back.foo.first().bar).isInstanceOf(NonEmptyList::class.java)
         assertThat(back.foo.first().bar.first()).isInstanceOf(Baz::class.java)
+        assertThat(back.foo.first().bar.first().baz).isEqualTo("baz")
     }
 
 }
