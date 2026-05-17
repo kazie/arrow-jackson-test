@@ -3,12 +3,13 @@ import arrow.core.nonEmptyListOf
 import arrow.integrations.jackson.module.addArrowModule
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
+import tools.jackson.databind.annotation.JsonDeserialize
 import tools.jackson.module.kotlin.jsonMapper
 import tools.jackson.module.kotlin.kotlinModule
 
 data class Baz(val baz: String)
-data class Bar(val bar: NonEmptyList<Baz>)
-data class Foo(val foo: NonEmptyList<Bar>)
+data class Bar(@field:JsonDeserialize(contentAs = Baz::class)val bar: NonEmptyList<Baz>)
+data class Foo(@field:JsonDeserialize(contentAs = Bar::class)val foo: NonEmptyList<Bar>)
 
 class TestArrowNonEmptyList {
 
